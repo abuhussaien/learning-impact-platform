@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة قياس أثر التعلُّم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700;800&family=Cairo:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --sapphire: #0D3B66;
+      --sapphire-dark: #0A2E52;
+      --gold: #D4AF37;
+      --gold-light: #E6C263;
+      --sand: #F5F0E6;
+      --pearl: #F8F9FA;
+      --gray-100: #F1F5F9;
+      --gray-600: #475569;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --info: #3B82F6;
+
+      --transition: all 0.3s ease;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+      --radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f0f4f8 0%, #e6edf5 100%);
+      color: #1e293b;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .text-right { text-align: right; }
+    .text-left { text-align: left; }
+    .ml-auto { margin-right: auto; }
+    .mr-auto { margin-left: auto; }
+    .pl-4 { padding-right: 1rem; }
+    .pr-4 { padding-left: 1rem; }
+    .float-left { float: right; }
+    .float-right { float: left; }
+
+    .top-bar {
+      background: white;
+      box-shadow: var(--shadow-sm);
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-text {
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--sapphire);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary { background: var(--sapphire); color: white; }
+    .btn-primary:hover { background: var(--sapphire-dark); transform: translateY(-2px); }
+    .btn-success { background: var(--success); color: white; }
+    .btn-warning { background: var(--warning); color: white; }
+    .btn-info { background: var(--info); color: white; }
+    .btn-light { background: #e2e8f0; color: #475569; }
+
+    .hero {
+      background: var(--sapphire);
+      background: linear-gradient(135deg, var(--sapphire) 0%, #1A5F7A 50%, #2E8BC0 100%);
+      color: white;
+      padding: 3rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+      animation: rotate 25s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hero h1 {
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      margin-bottom: 0.8rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .hero h2,
+    .hero h3,
+    .hero h4,
+    .hero h5 {
+      font-weight: 600;
+      margin: 0.2rem 0;
+    }
+
+    .hero h2 { font-size: clamp(1.4rem, 4vw, 2rem); }
+    .hero h3 { font-size: 1.3rem; }
+    .hero h4 { font-size: 1.1rem; }
+    .hero h5 { font-size: 1rem; opacity: 0.9; }
+
+    .logos {
+      display: flex;
+      justify-content: center;
+      gap: 1.8rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      height: 60px;
+      filter: brightness(0) invert(1);
+      transition: var(--transition);
+    }
+
+    .logo:hover {
+      filter: brightness(0) invert(1) drop-shadow(0 0 8px var(--gold-light));
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 992px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sidebar {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      height: fit-content;
+      position: sticky;
+      top: 90px;
+    }
+
+    .sidebar-header {
+      padding: 1.2rem 1.5rem;
+      background: var(--sapphire);
+      color: white;
+      font-weight: 700;
+      font-size: 1.2rem;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .nav-menu {
+      list-style: none;
+    }
+
+    .nav-item {
+      padding: 0.9rem 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: var(--transition);
+      border-right: 3px solid transparent;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: #edf2f7;
+      border-right: 3px solid var(--gold);
+    }
+
+    .nav-item i {
+      width: 24px;
+      text-align: center;
+      color: var(--sapphire);
+    }
+
+    .nav-item.active i {
+      color: var(--gold);
+    }
+
+    .main-content {
+      display: none;
+    }
+
+    .main-content.active {
+      display: block;
+    }
+
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-header {
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--sapphire);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .card-header i {
+      color: var(--gold);
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--sapphire);
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      text-align: right;
+      direction: rtl;
+      background: var(--pearl);
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .activity-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .activity-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .activity-card {
+      background: var(--pearl);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      border-right: 4px solid var(--sapphire);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .activity-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--gold);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.3s ease;
+    }
+
+    .activity-card:hover {
+      background: #edf2f7;
+      transform: translateY(-4px);
+    }
+
+    .activity-card:hover::before {
+      transform: scaleY(1);
+    }
+
+    .activity-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(13, 59, 102, 0.08);
+      border-radius: 50%;
+      font-size: 1.8rem;
+      color: var(--sapphire);
+    }
+
+    .activity-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--sapphire);
+    }
+
+    .activity-stats {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+    }
+
+    .student-list {
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .student-item {
+      display: flex;
+      align-items: center;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--sapphire);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      margin-left: 1rem;
+    }
+
+    .student-info {
+      flex: 1;
+    }
+
+    .student-name {
+      font-weight: 600;
+    }
+
+    .student-class {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: var(--radius);
+      width: 90%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      padding: 1.2rem 1.5rem;
+      background: var(--sapphire);
+      color: white;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    #notification {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: white;
+      color: var(--sapphire);
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      transform: translateX(-150%);
+      transition: transform 0.4s ease;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      border-right: 4px solid var(--gold);
+    }
+
+    #notification.show {
+      transform: translateX(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 3rem;
+      color: var(--gray-600);
+      font-size: 0.9rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    @media (max-width: 768px) {
+      .top-bar { flex-direction: column; gap: 0.8rem; }
+      .hero h1 { font-size: 2.4rem; }
+      .logos { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="logo-text">منصة قياس أثر التعلُّم</div>
+    <div>
+      <button class="btn btn-info" onclick="showTeacherDashboard()">
+        <i class="fas fa-chalkboard-teacher"></i> لوحة تحكم المعلم
+      </button>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <h1>قياس أثر التعلُّم</h1>
+    <h2>المملكة العربية السعودية</h2>
+    <h3>وزارة التعليم</h3>
+    <h4>إدارة تعليم جدة</h4>
+    <h5>مدرسة معن بن عدي الابتدائية</h5>
+    
+    <div class="logos">
+      <img 
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Ministry_of_Education_of_Saudi_Arabia.svg/800px-Ministry_of_Education_of_Saudi_Arabia.svg.png" 
+        alt="شعار وزارة التعليم" 
+        class="logo"
+        width="120"
+      >
+      <img 
+        src="https://vision2030.gov.sa/wp-content/themes/vision/assets/images/logo-en.svg" 
+        alt="رؤية 2030" 
+        class="logo"
+        width="100"
+      >
+    </div>
+  </header>
+
+  <!-- Notification -->
+  <div id="notification">
+    <i class="fas fa-check-circle fa-lg" style="color: var(--success);"></i>
+    <div>
+      <div id="notification-title">تم الحفظ بنجاح!</div>
+      <div id="notification-message">تم إضافة الطالب إلى القائمة</div>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="container">
+    <div class="dashboard-grid">
+      <!-- Sidebar (Teacher Controls) -->
+      <aside class="sidebar" id="teacher-sidebar" style="display: none;">
+        <div class="sidebar-header">
+          <i class="fas fa-cog"></i> التحكم المتقدم
+        </div>
+        <ul class="nav-menu">
+          <li class="nav-item active" data-target="classes-panel">
+            <i class="fas fa-school"></i> إدارة الفصول
+          </li>
+          <li class="nav-item" data-target="students-panel">
+            <i class="fas fa-users"></i> إدارة الطلاب
+          </li>
+          <li class="nav-item" data-target="activities-panel">
+            <i class="fas fa-tasks"></i> إدارة الأنشطة
+          </li>
+          <li class="nav-item" data-target="reports-panel">
+            <i class="fas fa-chart-bar"></i> التقارير
+          </li>
+          <li class="nav-item" onclick="hideTeacherDashboard()">
+            <i class="fas fa-arrow-right"></i> الرجوع للرئيسية
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content active" id="home-panel">
+        <!-- Welcome -->
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-home"></i>
+            <span>مرحبًا بك في منصة قياس أثر التعلُّم</span>
+          </div>
+          <p>استخدم لوحة تحكم المعلم (أعلى اليمين) لإدارة الفصول والطلاب والأنشطة.</p>
+          <p>المنصة مصممة لدعم رؤية 2030 في تطوير التعليم وقياس الأثر التعلُّمي بدقة.</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-chart-pie"></i>
+            <span>لمحة سريعة</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+            <div class="card" style="background: #dbeafe; border: none; box-shadow: none;">
+              <div style="font-size: 2rem; color: var(--info);">6</div>
+              <div>فصول دراسية</div>
+            </div>
+            <div class="card" style="background: #fef3c7; border: none; box-shadow: none;">
+              <div style="font-size: 2rem; color: var(--warning);">10</div>
+              <div>شعب لكل فصل</div>
+            </div>
+            <div class="card" style="background: #dcfce7; border: none; box-shadow: none;">
+              <div style="font-size: 2rem; color: var(--success);">7</div>
+              <div>فئات أنشطة</div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Classes Panel -->
+      <main class="main-content" id="classes-panel" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-school"></i>
+            <span>إدارة الفصول الدراسية (1–6)</span>
+          </div>
+          <div class="form-group">
+            <label>اختر الفصل الدراسي:</label>
+            <select id="class-select" class="form-control">
+              <option value="">— اختر الفصل —</option>
+              <option value="1">الصف الأول</option>
+              <option value="2">الصف الثاني</option>
+              <option value="3">الصف الثالث</option>
+              <option value="4">الصف الرابع</option>
+              <option value="5">الصف الخامس</option>
+              <option value="6">الصف السادس</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="sections-container" style="display: none;">
+            <label>الشعب المتاحة لهذا الفصل:</label>
+            <div id="sections-list" class="activity-grid">
+              <!-- Sections will be injected -->
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-success" onclick="addNewSection()">
+              <i class="fas fa-plus"></i> إضافة شعبة جديدة
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Students Panel -->
+      <main class="main-content" id="students-panel" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-user-plus"></i>
+            <span>إضافة طالب جديد</span>
+          </div>
+          <div class="form-group">
+            <label>الاسم الكامل:</label>
+            <input type="text" id="student-name" placeholder="مثال: علي محمد أحمد">
+          </div>
+          <div class="form-group">
+            <label>الصف الدراسي:</label>
+            <select id="student-class">
+              <option value="1">الصف الأول</option>
+              <option value="2">الصف الثاني</option>
+              <option value="3">الصف الثالث</option>
+              <option value="4">الصف الرابع</option>
+              <option value="5">الصف الخامس</option>
+              <option value="6">الصف السادس</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>الشعبة:</label>
+            <select id="student-section">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label>رقم الهوية (اختياري):</label>
+            <input type="text" id="student-id" placeholder="10 أرقام">
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="addStudent()">
+              <i class="fas fa-save"></i> حفظ الطالب
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-users"></i>
+            <span>الطلاب المسجلون (5 أحدث)</span>
+          </div>
+          <div class="student-list" id="recent-students">
+            <div class="student-item">
+              <div class="avatar">ع</div>
+              <div class="student-info">
+                <div class="student-name">علي محمد</div>
+                <div class="student-class">الصف الرابع — الشعبة 3</div>
+              </div>
+            </div>
+            <div class="student-item">
+              <div class="avatar">س</div>
+              <div class="student-info">
+                <div class="student-name">سارة أحمد</div>
+                <div class="student-class">الصف الخامس — الشعبة 1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Activities Panel -->
+      <main class="main-content" id="activities-panel" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-tasks"></i>
+            <span>الأنشطة التعليمية</span>
+          </div>
+          <p>اضغط على أي فئة لتسجيل ملاحظة تفاعلية:</p>
+          
+          <div class="activity-grid">
+            <div class="activity-card" onclick="openActivityModal('positive')">
+              <div class="activity-icon" style="color: var(--success);">
+                <i class="fas fa-smile-beam"></i>
+              </div>
+              <div class="activity-title">السلوك الإيجابي</div>
+              <div class="activity-stats">+12 هذا الأسبوع</div>
+            </div>
+            <div class="activity-card" onclick="openActivityModal('negative')">
+              <div class="activity-icon" style="color: var(--danger);">
+                <i class="fas fa-frown"></i>
+              </div>
+              <div class="activity-title">السلوك السلبي</div>
+              <div class="activity-stats">-3 هذا الأسبوع</div>
+            </div>
+            <div class="activity-card" onclick="openActivityModal('homework')">
+              <div class="activity-icon" style="color: var(--info);">
+                <i class="fas fa-book"></i>
+              </div>
+              <div class="activity-title">واجبات</div>
+              <div class="activity-stats">+8 هذا الأسبوع</div>
+            </div>
+            <div class="activity-card" onclick="openActivityModal('performance')">
+              <div class="activity-icon" style="color: #8B5CF6;">
+                <i class="fas fa-theater-masks"></i>
+              </div>
+              <div class="activity-title">مهام أدائية</div>
+              <div class="activity-stats">+5 هذا الأسبوع</div>
+            </div>
+            <div class="activity-card" onclick="openActivityModal('initiative')">
+              <div class="activity-icon" style="color: var(--warning);">
+                <i class="fas fa-lightbulb"></i>
+              </div>
+              <div class="activity-title">مبادرة</div>
+              <div class="activity-stats">+7 هذا الأسبوع</div>
+            </div>
+            <div class="activity-card" onclick="openActivityModal('deep')">
+              <div class="activity-icon" style="color: #0D9488;">
+                <i class="fas fa-brain"></i>
+              </div>
+              <div class="activity-title">الفهم العميق</div>
+              <div class="activity-stats">+9 هذا الأسبوع</div>
+            </div>
+            <div class="activity-card" onclick="openActivityModal('participation')">
+              <div class="activity-icon" style="color: #7C3AED;">
+                <i class="fas fa-comments"></i>
+              </div>
+              <div class="activity-title">التفاعل والمشاركة</div>
+              <div class="activity-stats">+15 هذا الأسبوع</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-bolt"></i>
+            <span>إجراءات سريعة</span>
+          </div>
+          <div class="btn-group" style="flex-direction: column; gap: 0.75rem;">
+            <button class="btn btn-primary">
+              <i class="fas fa-file-download"></i> تحميل تقرير شامل
+            </button>
+            <button class="btn" style="background: #dbeafe; color: var(--sapphire);">
+              <i class="fas fa-bell"></i> إرسال تنبيه تحفيزي
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Reports Panel -->
+      <main class="main-content" id="reports-panel" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-chart-line"></i>
+            <span>تقارير مخصصة</span>
+          </div>
+          <div class="form-group">
+            <label>نوع التقرير:</label>
+            <select>
+              <option>أداء الفصل ككل</option>
+              <option>مقارنة بين الشعب</option>
+              <option>تطور الطالب الفردي</option>
+              <option>تحليل حسب فئة النشاط</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>الفترة الزمنية:</label>
+            <select>
+              <option>هذا الأسبوع</option>
+              <option>هذا الشهر</option>
+              <option>الفصل الدراسي الحالي</option>
+            </select>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-success">
+              <i class="fas fa-search"></i> عرض التقرير
+            </button>
+            <button class="btn btn-light">
+              <i class="fas fa-file-excel"></i> تصدير إلى Excel
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Activity Modal -->
+  <div class="modal" id="activity-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span id="modal-title">تسجيل ملاحظة جديدة</span>
+        <button class="close-modal" onclick="closeActivityModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>اختر الطالب:</label>
+          <select id="modal-student">
+            <option>علي محمد (الصف 4، شعبة 3)</option>
+            <option>سارة أحمد (الصف 5، شعبة 1)</option>
+            <option>خالد فهد (الصف 3، شعبة 2)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الفئة:</label>
+          <div id="modal-category-display" style="padding: 0.75rem; background: #f8fafc; border-radius: 8px; font-weight: 600;">
+            السلوك الإيجابي
+          </div>
+        </div>
+        <div class="form-group">
+          <label>الوصف (اختياري):</label>
+          <textarea id="modal-description" rows="3" placeholder="مثال: ساعد زميله في فهم الدرس"></textarea>
+        </div>
+        <div class="form-group">
+          <label>عدد النقاط:</label>
+          <input type="number" id="modal-points" value="10" min="1" max="50">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="submitActivity()">
+            <i class="fas fa-paper-plane"></i> إرسال الملاحظة
+          </button>
+          <button class="btn btn-light" onclick="closeActivityModal()">
+            <i class="fas fa-times"></i> إلغاء
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>منصة قياس أثر التعلُّم — مدرسة معن بن عدي الابتدائية | جدة، المملكة العربية السعودية</p>
+    <p>© 1447هـ - 2026م | جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script>
+    // Arabic activity categories
+    const categories = [
+      { id: 'positive', name: 'السلوك الإيجابي', icon: 'fas fa-smile-beam', color: '#10B981' },
+      { id: 'negative', name: 'السلوك السلبي', icon: 'fas fa-frown', color: '#EF4444' },
+      { id: 'homework', name: 'واجبات', icon: 'fas fa-book', color: '#3B82F6' },
+      { id: 'performance', name: 'مهام أدائية', icon: 'fas fa-theater-masks', color: '#8B5CF6' },
+      { id: 'initiative', name: 'مبادرة', icon: 'fas fa-lightbulb', color: '#F59E0B' },
+      { id: 'deep', name: 'الفهم العميق', icon: 'fas fa-brain', color: '#0D9488' },
+      { id: 'participation', name: 'التفاعل والمشاركة', icon: 'fas fa-comments', color: '#7C3AED' }
+    ];
+
+    let currentCategory = 'positive';
+
+    // DOM Elements
+    const teacherSidebar = document.getElementById('teacher-sidebar');
+    const navItems = document.querySelectorAll('.nav-item');
+    const sectionsContainer = document.getElementById('sections-container');
+    const sectionsList = document.getElementById('sections-list');
+    const classSelect = document.getElementById('class-select');
+    const studentClassSelect = document.getElementById('student-class');
+    const studentSectionSelect = document.getElementById('student-section');
+    const activityModal = document.getElementById('activity-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalCategoryDisplay = document.getElementById('modal-category-display');
+    const notificationEl = document.getElementById('notification');
+    const notificationTitleEl = document.getElementById('notification-title');
+    const notificationMessageEl = document.getElementById('notification-message');
+
+    // Initialize
+    function init() {
+      // Populate student section dropdown
+      updateStudentSections();
+      studentClassSelect.addEventListener('change', updateStudentSections);
+    }
+
+    // Show teacher dashboard
+    function showTeacherDashboard() {
+      teacherSidebar.style.display = 'block';
+      document.getElementById('home-panel').classList.remove('active');
+    }
+
+    // Hide teacher dashboard
+    function hideTeacherDashboard() {
+      teacherSidebar.style.display = 'none';
+      document.querySelectorAll('.main-content').forEach(el => el.classList.remove('active'));
+      document.getElementById('home-panel').classList.add('active');
+    }
+
+    // Navigation
+    navItems.forEach(item => {
+      item.addEventListener('click', function() {
+        navItems.forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+        
+        const target = this.getAttribute('data-target');
+        document.querySelectorAll('.main-content').forEach(el => el.classList.remove('active'));
+        if (target) {
+          document.getElementById(target).classList.add('active');
+        }
+      });
+    });
+
+    // Class selection
+    classSelect.addEventListener('change', function() {
+      const classNum = this.value;
+      if (classNum) {
+        sectionsContainer.style.display = 'block';
+        renderSections(classNum);
+      } else {
+        sectionsContainer.style.display = 'none';
+      }
+    });
+
+    // Render sections (1–10)
+    function renderSections(classNum) {
+      sectionsList.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const sectionEl = document.createElement('div');
+        sectionEl.className = 'activity-card';
+        sectionEl.innerHTML = `
+          <div class="activity-icon" style="color: var(--info);">
+            <i class="fas fa-door-open"></i>
+          </div>
+          <div class="activity-title">الشعبة ${i}</div>
+          <div style="font-size: 0.85rem; color: var(--gray-600); margin-top: 0.3rem;">12 طالبًا</div>
+        `;
+        sectionEl.onclick = () => selectSection(classNum, i);
+        sectionsList.appendChild(sectionEl);
+      }
+    }
+
+    // Select section
+    function selectSection(classNum, sectionNum) {
+      alert(`تم اختيار: الصف ${classNum} — الشعبة ${sectionNum}\nيمكنك الآن عرض الطلاب أو تسجيل أنشطة.`);
+    }
+
+    // Add new section
+    function addNewSection() {
+      const classNum = classSelect.value;
+      if (!classNum) {
+        showNotification('تنبيه', 'يرجى اختيار فصل دراسي أولاً', 'warning');
+        return;
+      }
+      const newSection = prompt('أدخل رقم الشعبة الجديدة (1–10):', '11');
+      if (newSection && !isNaN(newSection)) {
+        showNotification('نجاح', `تمت إضافة الشعبة ${newSection} للصف ${classNum}`, 'success');
+        renderSections(classNum); // refresh
+      }
+    }
+
+    // Update student sections dropdown
+    function updateStudentSections() {
+      const classNum = studentClassSelect.value;
+      studentSectionSelect.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const option = document.createElement('option');
+        option.value = i;
+        option.textContent = `الشعبة ${i}`;
+        studentSectionSelect.appendChild(option);
+      }
+    }
+
+    // Add student
+    function addStudent() {
+      const name = document.getElementById('student-name').value.trim();
+      if (!name) {
+        showNotification('خطأ', 'يرجى إدخال اسم الطالب', 'danger');
+        return;
+      }
+      
+      const classNum = studentClassSelect.value;
+      const sectionNum = studentSectionSelect.value;
+      
+      showNotification('نجاح', `تمت إضافة الطالب "${name}" إلى الصف ${classNum}، الشعبة ${sectionNum}`, 'success');
+      
+      // Reset form
+      document.getElementById('student-name').value = '';
+      document.getElementById('student-id').value = '';
+    }
+
+    // Open activity modal
+    function openActivityModal(categoryId) {
+      currentCategory = categoryId;
+      const category = categories.find(c => c.id === categoryId);
+      modalTitle.textContent = `تسجيل: ${category.name}`;
+      modalCategoryDisplay.textContent = category.name;
+      modalCategoryDisplay.style.color = category.color;
+      activityModal.style.display = 'flex';
+    }
+
+    // Close activity modal
+    function closeActivityModal() {
+      activityModal.style.display = 'none';
+    }
+
+    // Submit activity
+    function submitActivity() {
+      const student = document.getElementById('modal-student').value;
+      const points = document.getElementById('modal-points').value;
+      const category = categories.find(c => c.id === currentCategory);
+      
+      showNotification(
+        'تم التسجيل!',
+        `لـ "${student}" في فئة "${category.name}" (${points} نقطة)`,
+        'success'
+      );
+      
+      closeActivityModal();
+      
+      // Play sound
+      playSound(currentCategory);
+    }
+
+    // Play sound
+    function playSound(categoryId) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        const freqMap = {
+          initiative: 880,
+          deep: 740,
+          participation: 660,
+          positive: 554,
+          homework: 440,
+          performance: 392,
+          negative: 220
+        };
+        
+        osc.frequency.value = freqMap[categoryId] || 440;
+        gain.gain.value = 0.1;
+        
+        osc.start();
+        osc.stop(ctx.currentTime + 0.3);
+      } catch (e) {
+        console.log("Audio not supported");
+      }
+    }
+
+    // Show notification
+    function showNotification(title, message, type = 'success') {
+      notificationTitleEl.textContent = title;
+      notificationMessageEl.textContent = message;
+      
+      // Icon & color
+      let iconClass = 'fa-check-circle';
+      let iconColor = '#10B981';
+      if (type === 'warning') {
+        iconClass = 'fa-exclamation-triangle';
+        iconColor = '#F59E0B';
+      } else if (type === 'danger') {
+        iconClass = 'fa-times-circle';
+        iconColor = '#EF4444';
+      }
+      
+      const iconEl = notificationEl.querySelector('i');
+      iconEl.className = `fas ${iconClass} fa-lg`;
+      iconEl.style.color = iconColor;
+      
+      notificationEl.classList.add('show');
+      setTimeout(() => notificationEl.classList.remove('show'), 4000);
+    }
+
+    // Close modal on outside click
+    window.onclick = function(event) {
+      if (event.target === activityModal) {
+        closeActivityModal();
+      }
+    };
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
